@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luan Fonseca Barros · Banco de dados e aplicações web</title>
-<meta name="description" content="Banco de dados e aplicações web. Quatro aplicações no ar com Next.js, React, TypeScript e Supabase, mais mais de 10 anos de TI com SQL Server e PostgreSQL. / Databases and web applications: four live apps built with Next.js, React, TypeScript and Supabase, plus 10+ years of IT with SQL Server and PostgreSQL.">
+<meta name="description" content="Banco de dados e aplicações web. Quatro aplicações no ar com Next.js, React, TypeScript e Supabase, além de mais de 10 anos de TI com SQL Server e PostgreSQL. / Databases and web applications: four live apps built with Next.js, React, TypeScript and Supabase, plus 10+ years of IT with SQL Server and PostgreSQL.">
 <meta name="theme-color" content="#030407">
 <script>try{var l=localStorage.getItem("lfb-lang");if(l!=="pt"&&l!=="en"){l=((navigator.language||"pt").toLowerCase().indexOf("pt")===0)?"pt":"en"}document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("lang",l==="pt"?"pt-BR":"en")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -20,16 +20,16 @@
 
 <header class="nav" id="top">
   <button type="button" class="avatar" id="avatar" aria-haspopup="dialog" aria-label="Luan Fonseca Barros"><img src="img/luan.webp" alt="" width="40" height="40" decoding="async"></button>
-  <nav>
-    <a href="#projetos"><span class="pt">Projetos</span><span class="en">Projects</span></a>
-    <a href="#servicos"><span class="pt">Serviços</span><span class="en">Services</span></a>
-    <a href="#stack">Stack</a>
-    <a href="#sobre"><span class="pt">Sobre</span><span class="en">About</span></a>
+  <nav aria-label="Navegação principal">
+    <a href="#projetos" data-nav="projetos"><span class="pt">Projetos</span><span class="en">Projects</span></a>
+    <a href="#servicos" data-nav="servicos"><span class="pt">Serviços</span><span class="en">Services</span></a>
+    <a href="#stack" data-nav="stack">Stack</a>
+    <a href="#sobre" data-nav="sobre"><span class="pt">Sobre</span><span class="en">About</span></a>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" id="b-pt" data-set="pt" aria-pressed="true">PT</button>
       <button type="button" id="b-en" data-set="en" aria-pressed="false">EN</button>
     </div>
-    <a href="#contato" class="btn-sm"><span class="pt">Contato</span><span class="en">Contact</span></a>
+    <a href="#contato" class="btn-sm" data-nav="contato"><span class="pt">Contato</span><span class="en">Contact</span></a>
   </nav>
 </header>
 
@@ -71,9 +71,9 @@
         </div>
         <p class="shot-cap">Locker: seu time, pontuação, posição no ranking e o próximo jogo.</p>
         <ul class="thumbs">
-          <li><button type="button" class="thumb is-on" aria-pressed="true" data-full="img/blitzpicks-locker.webp" data-label="locker" data-pt="Locker: seu time, pontuação, posição no ranking e o próximo jogo." data-en="Locker: your team, points, league rank and next kickoff."><img src="img/blitzpicks-locker.webp" alt="" loading="lazy" decoding="async"></button></li>
-          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/blitzpicks-bracket.webp" data-label="bracket" data-pt="Chaveamento dos playoffs até o Super Bowl LXI." data-en="Playoff bracket on the road to Super Bowl LXI."><img src="img/blitzpicks-bracket.webp" alt="" loading="lazy" decoding="async"></button></li>
-          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/blitzpicks-ranking.webp" data-label="ranking" data-pt="Ranking global com critérios de desempate e botão Spy para comparar palpites." data-en="Global ranking with tiebreakers and a Spy button to compare picks."><img src="img/blitzpicks-ranking.webp" alt="" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="thumb is-on" aria-pressed="true" data-full="img/blitzpicks-locker.webp" data-label="locker" data-pt="Locker: seu time, pontuação, posição no ranking e o próximo jogo." data-en="Locker: your team, points, league rank and next kickoff."><img src="img/blitzpicks-locker-thumb.webp" alt="" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/blitzpicks-bracket.webp" data-label="bracket" data-pt="Chaveamento dos playoffs até o Super Bowl LXI." data-en="Playoff bracket on the road to Super Bowl LXI."><img src="img/blitzpicks-bracket-thumb.webp" alt="" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/blitzpicks-ranking.webp" data-label="ranking" data-pt="Ranking global com critérios de desempate e botão Spy para comparar palpites." data-en="Global ranking with tiebreakers and a Spy button to compare picks."><img src="img/blitzpicks-ranking-thumb.webp" alt="" loading="lazy" decoding="async"></button></li>
         </ul>
       </div>
       <div class="info">
@@ -93,7 +93,11 @@
           <p><span class="pt">Rotas protegidas por chave de cron sincronizam jogos, placares e estatísticas da API da ESPN, e recalculam classificação (desempates por divisão e conferência) e ranking de usuários no servidor.</span><span class="en">Cron-key-protected routes sync games, scores and stats from the ESPN API, and recompute standings (division and conference tiebreakers) and user rankings on the server.</span></p>
         </div>
         <ul class="stack mono"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Supabase Auth + DB</li><li>ESPN API</li><li>Tailwind</li><li>html-to-image</li></ul>
-        <div class="links"><a class="btn" href="https://blitzpicks.vercel.app" target="_blank" rel="noopener"><span class="pt">Ver online</span><span class="en">View live</span></a><span class="url mono">blitzpicks.vercel.app</span></div>
+        <div class="links">
+          <a class="btn" href="https://blitzpicks.vercel.app" target="_blank" rel="noopener"><span class="pt">Ver online</span><span class="en">View live</span></a>
+          <a class="btn ghost" href="https://github.com/luansaurus/blitzpicks" target="_blank" rel="noopener"><span class="pt">Ver código</span><span class="en">View code</span></a>
+          <span class="url mono">blitzpicks.vercel.app</span>
+        </div>
       </div>
     </article>
 
@@ -106,9 +110,9 @@
         </div>
         <p class="shot-cap">Dashboard com jogos do dia, navegação por datas e fases e desempenho do usuário.</p>
         <ul class="thumbs">
-          <li><button type="button" class="thumb is-on" aria-pressed="true" data-full="img/arenapicks-dashboard.webp" data-label="dashboard" data-pt="Dashboard com jogos do dia, navegação por datas e fases e desempenho do usuário." data-en="Dashboard with today&#x27;s games, date and phase navigation and user performance."><img src="img/arenapicks-dashboard.webp" alt="" loading="lazy" decoding="async"></button></li>
-          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/arenapicks-ranking.webp" data-label="ranking" data-pt="Ranking oficial da liga, com opção de espiar os palpites." data-en="Official league ranking, with an option to spy on picks."><img src="img/arenapicks-ranking.webp" alt="" loading="lazy" decoding="async"></button></li>
-          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/arenapicks-admin.webp" data-label="admin" data-pt="Painel administrativo: placares, jogos e configurações, com sincronização via API." data-en="Admin panel: scores, matches and settings, with API sync."><img src="img/arenapicks-admin.webp" alt="" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="thumb is-on" aria-pressed="true" data-full="img/arenapicks-dashboard.webp" data-label="dashboard" data-pt="Dashboard com jogos do dia, navegação por datas e fases e desempenho do usuário." data-en="Dashboard with today's games, date and phase navigation and user performance."><img src="img/arenapicks-dashboard-thumb.webp" alt="" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/arenapicks-ranking.webp" data-label="ranking" data-pt="Ranking oficial da liga, com opção de espiar os palpites." data-en="Official league ranking, with an option to spy on picks."><img src="img/arenapicks-ranking-thumb.webp" alt="" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/arenapicks-admin.webp" data-label="admin" data-pt="Painel administrativo: placares, jogos e configurações, com sincronização via API." data-en="Admin panel: scores, matches and settings, with API sync."><img src="img/arenapicks-admin-thumb.webp" alt="" loading="lazy" decoding="async"></button></li>
         </ul>
       </div>
       <div class="info">
@@ -127,7 +131,11 @@
           <p><span class="pt">Sincronização automática de resultados via API-Football, com normalização de nomes de seleções para o português e consulta apenas das datas com jogos ativos, para poupar chamadas da API.</span><span class="en">Automatic result sync via API-Football, with national team names normalized to Portuguese and queries only for dates with active matches, to save API calls.</span></p>
         </div>
         <ul class="stack mono"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Supabase</li><li>API-Football</li><li>Tailwind</li></ul>
-        <div class="links"><a class="btn" href="https://arenapicks.vercel.app" target="_blank" rel="noopener"><span class="pt">Ver online</span><span class="en">View live</span></a><span class="url mono">arenapicks.vercel.app</span></div>
+        <div class="links">
+          <a class="btn" href="https://arenapicks.vercel.app" target="_blank" rel="noopener"><span class="pt">Ver online</span><span class="en">View live</span></a>
+          <a class="btn ghost" href="https://github.com/luansaurus/newpicks" target="_blank" rel="noopener"><span class="pt">Ver código</span><span class="en">View code</span></a>
+          <span class="url mono">arenapicks.vercel.app</span>
+        </div>
       </div>
     </article>
 
@@ -140,9 +148,9 @@
         </div>
         <p class="shot-cap">Início: ficha ativa do período e atalho para iniciar o treino.</p>
         <ul class="thumbs">
-          <li><button type="button" class="thumb is-on" aria-pressed="true" data-full="img/yuefit-inicio.webp" data-label="início" data-pt="Início: ficha ativa do período e atalho para iniciar o treino." data-en="Home: the active plan for the period and a shortcut to start the workout."><img src="img/yuefit-inicio.webp" alt="" loading="lazy" decoding="async"></button></li>
-          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/yuefit-treino.webp" data-label="iniciar treino" data-pt="Treino recomendado para o dia, com exercícios e técnicas como pirâmide e drop set." data-en="Recommended workout for the day, with exercises and techniques such as pyramid and drop sets."><img src="img/yuefit-treino.webp" alt="" loading="lazy" decoding="async"></button></li>
-          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/yuefit-historico.webp" data-label="histórico" data-pt="Histórico de treinos com carga e repetições de cada série, com as séries da dupla ao lado." data-en="Workout history with load and reps for each set, with the training partner&#x27;s sets alongside."><img src="img/yuefit-historico.webp" alt="" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="thumb is-on" aria-pressed="true" data-full="img/yuefit-inicio.webp" data-label="início" data-pt="Início: ficha ativa do período e atalho para iniciar o treino." data-en="Home: the active plan for the period and a shortcut to start the workout."><img src="img/yuefit-inicio-thumb.webp" alt="" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/yuefit-treino.webp" data-label="iniciar treino" data-pt="Treino recomendado para o dia, com exercícios e técnicas como pirâmide e drop set." data-en="Recommended workout for the day, with exercises and techniques such as pyramid and drop sets."><img src="img/yuefit-treino-thumb.webp" alt="" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/yuefit-historico.webp" data-label="histórico" data-pt="Histórico de treinos com carga e repetições de cada série, com as séries da dupla ao lado." data-en="Workout history with load and reps for each set, with the training partner's sets alongside."><img src="img/yuefit-historico-thumb.webp" alt="" loading="lazy" decoding="async"></button></li>
         </ul>
       </div>
       <div class="info">
@@ -151,17 +159,21 @@
         <h3>YueFit</h3>
         <p class="pitch"><span class="pt">Guarda as informações de treino para acompanhar a progressão de carga e mostrar quanto a pessoa está evoluindo. Yue significa lua em chinês.</span><span class="en">Stores workout data to track load progression and show how much someone is improving. Yue means moon in Chinese.</span></p>
         <ul class="feats">
-          <li><span class="pt"><strong>Fichas por período</strong> com treinos A, B e outros, e técnicas como pirâmide e drop set.</span><span class="en"><strong>Plans by period</strong> with workouts A, B and more, and techniques such as pyramid and drop sets.</span></li>
-          <li><span class="pt"><strong>Registro de cada treino</strong> com carga e repetições por série, e histórico para acompanhar a progressão.</span><span class="en"><strong>Logging of every workout</strong> with load and reps per set, and a history to follow progression.</span></li>
-          <li><span class="pt"><strong>Modo dupla:</strong> fichas sincronizadas com um parceiro de treino.</span><span class="en"><strong>Partner mode:</strong> plans synced with a training partner.</span></li>
-          <li><span class="pt"><strong>Perfil</strong> com peso atual e evolução física ao longo do tempo.</span><span class="en"><strong>Profile</strong> with current weight and physical progress over time.</span></li>
+          <li><span class="pt"><strong>Fichas por período e importação com IA:</strong> treinos A, B e outros com técnicas como pirâmide e drop set, além de leitura automática de arquivos de ficha.</span><span class="en"><strong>Period plans &amp; AI import:</strong> A, B and custom workouts with pyramid and drop sets, plus automated routine file parsing.</span></li>
+          <li><span class="pt"><strong>Registro de cada treino</strong> com carga, repetições por série, cardio, treinos livres e histórico para acompanhar a progressão.</span><span class="en"><strong>Full workout logging</strong> with load, reps per set, cardio, free-form workouts and history to track progression.</span></li>
+          <li><span class="pt"><strong>Modo dupla e compartilhamento:</strong> fichas sincronizadas com parceiro de treino, links de convite e cards visuais compartilháveis.</span><span class="en"><strong>Partner mode &amp; sharing:</strong> synced plans with a training partner, invite links and shareable visual workout cards.</span></li>
+          <li><span class="pt"><strong>Perfil e temas:</strong> acompanhamento de peso e medidas em gráfico e seleção de temas visuais.</span><span class="en"><strong>Profile &amp; themes:</strong> body weight and measurement charts plus selectable visual themes.</span></li>
         </ul>
         <div class="deep">
-          <p class="mono label"><span class="pt">Próximo passo</span><span class="en">Next step</span></p>
-          <p><span class="pt">Permitir que outras pessoas criem treinos e os distribuam.</span><span class="en">Let other people create workouts and share them.</span></p>
+          <p class="mono label"><span class="pt">Destaque técnico</span><span class="en">Technical highlight</span></p>
+          <p><span class="pt">Parser inteligente com IA (Groq) para estruturar fichas de treino importadas de arquivos, aliado à geração de cards visuais exportáveis para compartilhar sessões e rotinas.</span><span class="en">AI-powered parser (Groq) to structure workout routines imported from files, paired with exportable visual cards for sharing sessions and routines.</span></p>
         </div>
-        <ul class="stack mono"><li>TypeScript</li><li>Supabase</li><li>Vercel</li></ul>
-        <div class="links"><a class="btn" href="https://yuefit.vercel.app" target="_blank" rel="noopener"><span class="pt">Ver online</span><span class="en">View live</span></a><span class="url mono">yuefit.vercel.app</span></div>
+        <ul class="stack mono"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Supabase</li><li>Tailwind</li><li>Groq AI</li><li>Vercel</li></ul>
+        <div class="links">
+          <a class="btn" href="https://yuefit.vercel.app" target="_blank" rel="noopener"><span class="pt">Ver online</span><span class="en">View live</span></a>
+          <a class="btn ghost" href="https://github.com/luansaurus/yuefit" target="_blank" rel="noopener"><span class="pt">Ver código</span><span class="en">View code</span></a>
+          <span class="url mono">yuefit.vercel.app</span>
+        </div>
       </div>
     </article>
 
@@ -174,10 +186,10 @@
         </div>
         <p class="shot-cap">Team builder com painel tático de stats, defesa, ataque e dicas, e sorteio de equipe.</p>
         <ul class="thumbs">
-          <li><button type="button" class="thumb is-on" aria-pressed="true" data-full="img/pokedata-times.webp" data-label="team-builder" data-pt="Team builder com painel tático de stats, defesa, ataque e dicas, e sorteio de equipe." data-en="Team builder with a tactical panel for stats, defense, offense and tips, plus a random team draw."><img src="img/pokedata-times.webp" alt="" loading="lazy" decoding="async"></button></li>
-          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/pokedata-caixas.webp" data-label="caixas" data-pt="Caixas de organização por jogo, com progresso de registro e modo só shiny." data-en="Per-game organizer boxes with registration progress and a shiny-only mode."><img src="img/pokedata-caixas.webp" alt="" loading="lazy" decoding="async"></button></li>
-          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/pokedata-pokedex.webp" data-label="pokédex" data-pt="Pokédex Explorer: catálogo de espécies e formas, com busca e filtros por geração e tipo." data-en="Pokédex Explorer: a catalog of species and forms, with search and filters by generation and type."><img src="img/pokedata-pokedex.webp" alt="" loading="lazy" decoding="async"></button></li>
-          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/pokedata-painel.webp" data-label="painel" data-pt="Painel com busca de espécie, último jogo acessado e atalhos para as equipes." data-en="Dashboard with species search, last game accessed and shortcuts to teams."><img src="img/pokedata-painel.webp" alt="" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="thumb is-on" aria-pressed="true" data-full="img/pokedata-times.webp" data-label="team-builder" data-pt="Team builder com painel tático de stats, defesa, ataque e dicas, e sorteio de equipe." data-en="Team builder with a tactical panel for stats, defense, offense and tips, plus a random team draw."><img src="img/pokedata-times-thumb.webp" alt="" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/pokedata-caixas.webp" data-label="caixas" data-pt="Caixas de organização por jogo, com progresso de registro e modo só shiny." data-en="Per-game organizer boxes with registration progress and a shiny-only mode."><img src="img/pokedata-caixas-thumb.webp" alt="" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/pokedata-pokedex.webp" data-label="pokédex" data-pt="Pokédex Explorer: catálogo de espécies e formas, com busca e filtros por geração e tipo." data-en="Pokédex Explorer: a catalog of species and forms, with search and filters by generation and type."><img src="img/pokedata-pokedex-thumb.webp" alt="" loading="lazy" decoding="async"></button></li>
+          <li><button type="button" class="thumb" aria-pressed="false" data-full="img/pokedata-painel.webp" data-label="painel" data-pt="Painel com busca de espécie, último jogo acessado e atalhos para as equipes." data-en="Dashboard with species search, last game accessed and shortcuts to teams."><img src="img/pokedata-painel-thumb.webp" alt="" loading="lazy" decoding="async"></button></li>
         </ul>
       </div>
       <div class="info">
@@ -196,11 +208,15 @@
           <p><span class="pt">Scripts em Node que raspam a Bulbapedia (cheerio) e sincronizam encontros por rota no Supabase, com mapa de jogos, classificação de locais e tratamento de nomes não mapeados.</span><span class="en">Node scripts that scrape Bulbapedia (cheerio) and sync per-route encounters to Supabase, with a game map, location classification and handling of unmapped names.</span></p>
         </div>
         <ul class="stack mono"><li>Next.js 16</li><li>React 19</li><li>TypeScript</li><li>Supabase</li><li>PokéAPI</li><li>Cheerio</li><li>Tailwind</li></ul>
-        <div class="links"><a class="btn" href="https://pokedata-snowy.vercel.app" target="_blank" rel="noopener"><span class="pt">Ver online</span><span class="en">View live</span></a><span class="url mono">pokedata-snowy.vercel.app</span></div>
+        <div class="links">
+          <a class="btn" href="https://pokedata-snowy.vercel.app" target="_blank" rel="noopener"><span class="pt">Ver online</span><span class="en">View live</span></a>
+          <a class="btn ghost" href="https://github.com/luansaurus/pokedata" target="_blank" rel="noopener"><span class="pt">Ver código</span><span class="en">View code</span></a>
+          <span class="url mono">pokedata-snowy.vercel.app</span>
+        </div>
       </div>
     </article>
 
-    <p class="note"><span class="pt">Os aplicativos estão no ar. Os repositórios são privados, com demonstração e passagem pelo código sob pedido.</span><span class="en">The apps are live. The repositories are private, with demos and code walkthroughs on request.</span></p>
+    <p class="note"><span class="pt">Todos os aplicativos estão no ar e com código-fonte público no GitHub para consulta.</span><span class="en">All applications are live with public source code on GitHub for inspection.</span></p>
   </section>
 
   <section id="servicos" class="section">
@@ -283,7 +299,14 @@
       <a class="btn ghost" href="https://github.com/luansaurus" target="_blank" rel="noopener">GitHub</a>
       <a class="btn ghost" href="https://www.linkedin.com/in/luan-fonseca-barros-980504122" target="_blank" rel="noopener">LinkedIn</a>
     </div>
-    <p class="email mono">luaan12@gmail.com</p>
+    <div class="email-copy">
+      <button type="button" class="copy-btn mono" data-copy="luaan12@gmail.com" aria-label="Copiar e-mail">
+        <span>luaan12@gmail.com</span>
+        <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+        <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <span class="copy-fb"><span class="pt">Copiado!</span><span class="en">Copied!</span></span>
+      </button>
+    </div>
   </section>
 </main>
 
@@ -293,10 +316,21 @@
 </footer>
 
 <dialog class="lightbox" id="lightbox" aria-label="Imagem ampliada">
-  <figure>
-    <img id="lightbox-img" alt="">
-    <figcaption id="lightbox-cap"></figcaption>
-  </figure>
+  <div class="lb-stage">
+    <button type="button" class="lb-nav lb-prev" id="lb-prev" aria-label="Imagem anterior">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg>
+    </button>
+    <figure>
+      <img id="lightbox-img" alt="">
+      <figcaption>
+        <span class="lb-count mono" id="lightbox-count"></span>
+        <span id="lightbox-cap"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lb-nav lb-next" id="lb-next" aria-label="Próxima imagem">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg>
+    </button>
+  </div>
   <form method="dialog"><button type="submit" class="btn ghost"><span class="pt">Fechar</span><span class="en">Close</span></button></form>
 </dialog>
 

@@ -1,4 +1,4 @@
-/* Idioma (PT/EN), galerias, imagem ampliada e animações. */
+/* Idioma (PT/EN), galerias, lightbox navegável, scrollspy, cópia de e-mail e animações. */
 (function () {
   var root = document.documentElement;
   var TITLES = {
@@ -6,11 +6,21 @@
     en: "Luan Fonseca Barros · Databases and web applications"
   };
   var OPEN_LABEL = { pt: "Ampliar imagem", en: "Enlarge image" };
+  var PREV_LABEL = { pt: "Imagem anterior", en: "Previous image" };
+  var NEXT_LABEL = { pt: "Próxima imagem", en: "Next image" };
+  var COPY_LABEL = { pt: "Copiar e-mail", en: "Copy email" };
+
   var lightbox = document.getElementById("lightbox");
   var lbImg = document.getElementById("lightbox-img");
   var lbCap = document.getElementById("lightbox-cap");
+  var lbCount = document.getElementById("lightbox-count");
+  var lbPrev = document.getElementById("lb-prev");
+  var lbNext = document.getElementById("lb-next");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   var finePointer = matchMedia("(hover: hover) and (pointer: fine)").matches;
+
+  var activeGallery = null;
+  var activeIndex = 0;
 
   function lang() { return root.getAttribute("data-lang") === "en" ? "en" : "pt"; }
 
@@ -42,14 +52,44 @@
     syncGallery(g);
   }
 
+  function renderLightbox() {
+    if (!activeGallery) return;
+    var thumbs = Array.prototype.slice.call(activeGallery.querySelectorAll(".thumb"));
+    if (!thumbs.length) return;
+    activeIndex = (activeIndex + thumbs.length) % thumbs.length;
+    var current = thumbs[activeIndex];
+    var l = lang();
+    var cap = current.getAttribute("data-" + l) || "";
+    lbImg.src = current.getAttribute("data-full");
+    lbImg.alt = cap;
+    lbCap.textContent = cap;
+    if (lbCount) lbCount.textContent = (activeIndex + 1) + " / " + thumbs.length;
+    var hasMultiple = thumbs.length > 1;
+    if (lbPrev) lbPrev.hidden = !hasMultiple;
+    if (lbNext) lbNext.hidden = !hasMultiple;
+    selectThumb(activeGallery, current);
+  }
+
+  function stepLightbox(delta) {
+    if (!activeGallery || !lightbox || !lightbox.open) return;
+    activeIndex += delta;
+    renderLightbox();
+  }
+
   function setLang(l) {
     root.setAttribute("data-lang", l);
     root.setAttribute("lang", l === "pt" ? "pt-BR" : "en");
     document.title = TITLES[l];
     document.getElementById("b-pt").setAttribute("aria-pressed", String(l === "pt"));
     document.getElementById("b-en").setAttribute("aria-pressed", String(l === "en"));
+    if (lbPrev) lbPrev.setAttribute("aria-label", PREV_LABEL[l]);
+    if (lbNext) lbNext.setAttribute("aria-label", NEXT_LABEL[l]);
+    document.querySelectorAll("[data-copy]").forEach(function (btn) {
+      btn.setAttribute("aria-label", COPY_LABEL[l]);
+    });
     try { localStorage.setItem("lfb-lang", l); } catch (e) {}
     document.querySelectorAll("[data-gallery]").forEach(syncGallery);
+    if (lightbox && lightbox.open && activeGallery) renderLightbox();
   }
 
   document.querySelectorAll(".lang button").forEach(function (b) {
@@ -57,15 +97,16 @@
   });
 
   document.querySelectorAll("[data-gallery]").forEach(function (g) {
-    g.querySelectorAll(".thumb").forEach(function (t) {
+    var thumbs = Array.prototype.slice.call(g.querySelectorAll(".thumb"));
+    thumbs.forEach(function (t) {
       t.addEventListener("click", function () { selectThumb(g, t); });
     });
     g.querySelector(".shot-open").addEventListener("click", function () {
-      var main = g.querySelector(".shot-main");
       if (!lightbox || typeof lightbox.showModal !== "function") return;
-      lbImg.src = main.src;
-      lbImg.alt = main.alt;
-      lbCap.textContent = main.alt;
+      activeGallery = g;
+      var currentOn = g.querySelector(".thumb.is-on");
+      activeIndex = Math.max(0, thumbs.indexOf(currentOn));
+      renderLightbox();
       lightbox.showModal();
     });
 
@@ -86,8 +127,16 @@
     }
   });
 
+  if (lbPrev) lbPrev.addEventListener("click", function () { stepLightbox(-1); });
+  if (lbNext) lbNext.addEventListener("click", function () { stepLightbox(1); });
+
   if (lightbox) {
     lightbox.addEventListener("click", function (e) { if (e.target === lightbox) lightbox.close(); });
+    document.addEventListener("keydown", function (e) {
+      if (!lightbox.open) return;
+      if (e.key === "ArrowLeft") { e.preventDefault(); stepLightbox(-1); }
+      else if (e.key === "ArrowRight") { e.preventDefault(); stepLightbox(1); }
+    });
   }
 
   setLang(lang());
@@ -107,6 +156,62 @@ document.getElementById("year").textContent = new Date().getFullYear();
   }
   addEventListener("scroll", function () { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
   update();
+})();
+
+/* scrollspy no menu principal */
+(function () {
+  var links = Array.prototype.slice.call(document.querySelectorAll(".nav nav a[data-nav]"));
+  var sections = links.map(function (a) { return document.getElementById(a.getAttribute("data-nav")); }).filter(Boolean);
+  if (!sections.length) return;
+  var ticking = false;
+
+  function updateActive() {
+    var offset = scrollY + innerHeight * 0.3;
+    var activeId = "";
+    for (var i = 0; i < sections.length; i++) {
+      if (sections[i].offsetTop <= offset) activeId = sections[i].id;
+    }
+    if (scrollY + innerHeight >= document.documentElement.scrollHeight - 24) {
+      activeId = sections[sections.length - 1].id;
+    }
+    links.forEach(function (a) {
+      a.classList.toggle("is-active", a.getAttribute("data-nav") === activeId);
+    });
+    ticking = false;
+  }
+
+  addEventListener("scroll", function () {
+    if (!ticking) { ticking = true; requestAnimationFrame(updateActive); }
+  }, { passive: true });
+  updateActive();
+})();
+
+/* botão de copiar e-mail */
+(function () {
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    var timer = 0;
+    btn.addEventListener("click", function () {
+      var text = btn.getAttribute("data-copy");
+      if (!text) return;
+      var done = function () {
+        btn.classList.add("is-copied");
+        clearTimeout(timer);
+        timer = setTimeout(function () { btn.classList.remove("is-copied"); }, 2000);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {});
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); done(); } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
 })();
 
 /* brilho que segue o cursor */
@@ -149,7 +254,7 @@ document.getElementById("year").textContent = new Date().getFullYear();
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
     });
   }, { threshold: 0.12 });
-  document.querySelectorAll(".project, .col, .section-head, .career li").forEach(function (el, i) {
+  document.querySelectorAll(".project, .col, .section-head, .career li").forEach(function (el) {
     el.classList.add("reveal");
     if (el.classList.contains("col") || el.matches(".career li")) {
       var idx = Array.prototype.indexOf.call(el.parentNode.children, el);
