@@ -5,61 +5,103 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Luan Fonseca Barros · Banco de dados e aplicações web</title>
 <meta name="description" content="Banco de dados e aplicações web. Quatro aplicações no ar com Next.js, React, TypeScript e Supabase, além de mais de 10 anos de TI com SQL Server e PostgreSQL. / Databases and web applications: four live apps built with Next.js, React, TypeScript and Supabase, plus 10+ years of IT with SQL Server and PostgreSQL.">
-<meta name="theme-color" content="#030407">
+<meta name="theme-color" content="#050608">
 <script>try{var l=localStorage.getItem("lfb-lang");if(l!=="pt"&&l!=="en"){l=((navigator.language||"pt").toLowerCase().indexOf("pt")===0)?"pt":"en"}document.documentElement.setAttribute("data-lang",l);document.documentElement.setAttribute("lang",l==="pt"?"pt-BR":"en")}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>html[data-lang="pt"] .en,html[data-lang="en"] .pt{display:none}</style>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="progress" id="progress" aria-hidden="true"></div>
-<div class="bg" aria-hidden="true"><i class="orb o1"></i><i class="orb o2"></i></div>
-<div class="glow" id="glow" aria-hidden="true"></div>
 
-<header class="nav" id="top">
-  <button type="button" class="avatar" id="avatar" aria-haspopup="dialog" aria-label="Luan Fonseca Barros"><img src="img/luan.webp" alt="" width="40" height="40" decoding="async"></button>
-  <nav aria-label="Navegação principal">
-    <a href="#projetos" data-nav="projetos"><span class="pt">Projetos</span><span class="en">Projects</span></a>
-    <a href="#servicos" data-nav="servicos"><span class="pt">Serviços</span><span class="en">Services</span></a>
-    <a href="#stack" data-nav="stack">Stack</a>
-    <a href="#sobre" data-nav="sobre"><span class="pt">Sobre</span><span class="en">About</span></a>
-    <div class="lang" role="group" aria-label="Language">
-      <button type="button" id="b-pt" data-set="pt" aria-pressed="true">PT</button>
-      <button type="button" id="b-en" data-set="en" aria-pressed="false">EN</button>
+<header class="topbar" id="top">
+  <div class="wrap topbar-inner">
+    <div class="brand-group">
+      <button type="button" class="avatar" id="avatar" aria-haspopup="dialog" aria-label="Luan Fonseca Barros">
+        <img src="img/luan.webp" alt="" width="36" height="36" decoding="async">
+      </button>
+      <a href="#top" class="brand-name">Luan Fonseca Barros</a>
     </div>
-    <a href="#contato" class="btn-sm" data-nav="contato"><span class="pt">Contato</span><span class="en">Contact</span></a>
-  </nav>
+
+    <nav aria-label="Navegação principal">
+      <a href="#projetos" data-nav="projetos"><span class="pt">Projetos</span><span class="en">Projects</span></a>
+      <a href="#servicos" data-nav="servicos"><span class="pt">Serviços</span><span class="en">Services</span></a>
+      <a href="#stack" data-nav="stack">Stack</a>
+      <a href="#sobre" data-nav="sobre"><span class="pt">Sobre</span><span class="en">About</span></a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" id="b-pt" data-set="pt" aria-pressed="true">PT</button>
+        <button type="button" id="b-en" data-set="en" aria-pressed="false">EN</button>
+      </div>
+      <a href="#contato" class="btn-sm" data-nav="contato"><span class="pt">Contato</span><span class="en">Contact</span></a>
+    </nav>
+  </div>
 </header>
 
-<main>
+<main class="wrap">
+  <!-- ============ HERO ============ -->
   <section class="hero">
-    <p class="eyebrow mono"><span class="pt">Analista de Sistemas · Banco de dados · Full Stack</span><span class="en">Systems Analyst · Databases · Full Stack</span></p>
-    <h1><span class="pt">Eu construo <em>produtos web</em> completos, do banco de dados à interface.</span><span class="en">I build complete <em>web products</em>, from the database to the interface.</span></h1>
-    <p class="lead">
-      <span class="pt">Mais de 10 anos em TI e com SQL Server, além de PostgreSQL e integração de dados no dia a dia. Fora do expediente, quatro aplicações completas no ar com Next.js, React, TypeScript e Supabase. Também estudo Design Digital e User Experience, então cuido da interface junto com o código.</span>
-      <span class="en">Over 10 years in IT and with SQL Server, plus PostgreSQL and data integration day to day. Outside work hours, four complete applications live with Next.js, React, TypeScript and Supabase. I am also studying Digital Design and User Experience, so I handle the interface along with the code.</span>
-    </p>
-    <div class="hero-actions">
-      <a class="btn" href="#projetos"><span class="pt">Ver projetos</span><span class="en">See projects</span></a>
-      <a class="btn ghost" href="#contato"><span class="pt">Falar comigo</span><span class="en">Get in touch</span></a>
+    <div class="hero-copy">
+      <p class="eyebrow mono">
+        <span class="dot" aria-hidden="true"></span>
+        <span class="pt">Analista de Sistemas · Banco de dados · Full Stack</span>
+        <span class="en">Systems Analyst · Databases · Full Stack</span>
+      </p>
+      <h1>
+        <span class="pt">Produtos web completos, <em>do banco de dados à interface.</em></span>
+        <span class="en">Complete web products, <em>from the database to the interface.</em></span>
+      </h1>
+      <p class="lead">
+        <span class="pt">Mais de 10 anos em TI e com SQL Server, além de PostgreSQL e integração de dados no dia a dia. Fora do expediente, quatro aplicações completas no ar com Next.js, React, TypeScript e Supabase. Também estudo Design Digital e User Experience, então cuido da interface junto com o código.</span>
+        <span class="en">Over 10 years in IT and with SQL Server, plus PostgreSQL and data integration day to day. Outside work hours, four complete applications live with Next.js, React, TypeScript and Supabase. I am also studying Digital Design and User Experience, so I handle the interface along with the code.</span>
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#projetos"><span class="pt">Ver projetos</span><span class="en">See projects</span></a>
+        <a class="btn ghost" href="#contato"><span class="pt">Falar comigo</span><span class="en">Get in touch</span></a>
+      </div>
     </div>
-    <dl class="numbers">
-      <div><dt><span data-count="4">4</span></dt><dd><span class="pt">aplicações no ar</span><span class="en">live applications</span></dd></div>
-      <div><dt><span data-count="10">10</span>+</dt><dd><span class="pt">anos em TI</span><span class="en">years in IT</span></dd></div>
-      <div><dt><span data-count="10">10</span>+</dt><dd><span class="pt">anos com SQL Server</span><span class="en">years with SQL Server</span></dd></div>
-      <div><dt><span data-count="3">3</span></dt><dd><span class="pt">APIs externas integradas</span><span class="en">external APIs integrated</span></dd></div>
-      <div><dt>15–50%</dt><dd><span class="pt">ganho de desempenho em queries, na maioria dos casos</span><span class="en">query performance gains in most cases</span></dd></div>
-    </dl>
+
+    <aside class="dossier" aria-label="Resumo profissional">
+      <div class="dossier-head">
+        <span class="mono dossier-id">INDEX // 2026</span>
+        <span class="mono dossier-status"><span class="pt">4 apps em produção</span><span class="en">4 live apps</span></span>
+      </div>
+      <dl class="metrics">
+        <div>
+          <dt><span data-count="10">10</span>+</dt>
+          <dd><span class="pt">anos em TI &amp; SQL Server</span><span class="en">years in IT &amp; SQL Server</span></dd>
+        </div>
+        <div>
+          <dt><span data-count="4">4</span></dt>
+          <dd><span class="pt">aplicações web no ar</span><span class="en">live web applications</span></dd>
+        </div>
+        <div>
+          <dt>15–50%</dt>
+          <dd><span class="pt">ganho médio em queries</span><span class="en">typical query tuning gains</span></dd>
+        </div>
+        <div>
+          <dt><span data-count="3">3</span></dt>
+          <dd><span class="pt">APIs externas integradas</span><span class="en">external APIs integrated</span></dd>
+        </div>
+      </dl>
+      <div class="dossier-foot mono">
+        <span>Next.js · TypeScript · Supabase · SQL Server</span>
+      </div>
+    </aside>
   </section>
 
-  <div class="marquee" aria-hidden="true"><div class="track"><span>Next.js</span><span>React</span><span>TypeScript</span><span>Supabase</span><span>PostgreSQL</span><span>SQL Server</span><span>Kafka</span><span>ksqlDB</span><span>Python</span><span>CI/CD</span><span>GitHub</span><span>Tailwind</span><span>Vercel</span><span>Power BI</span><span>BPMN</span><span class="dup">Next.js</span><span class="dup">React</span><span class="dup">TypeScript</span><span class="dup">Supabase</span><span class="dup">PostgreSQL</span><span class="dup">SQL Server</span><span class="dup">Kafka</span><span class="dup">ksqlDB</span><span class="dup">Python</span><span class="dup">CI/CD</span><span class="dup">GitHub</span><span class="dup">Tailwind</span><span class="dup">Vercel</span><span class="dup">Power BI</span><span class="dup">BPMN</span></div></div>
-
+  <!-- ============ PROJETOS ============ -->
   <section id="projetos" class="section">
     <div class="section-head">
       <p class="eyebrow mono">01 · <span class="pt">Projetos</span><span class="en">Projects</span></p>
       <h2><span class="pt">O que eu já construí</span><span class="en">What I have built</span></h2>
+      <nav class="project-jump mono" aria-label="Atalho de projetos">
+        <a href="#blitzpicks">01 BlitzPicks</a>
+        <a href="#arenapicks">02 ArenaPicks</a>
+        <a href="#yuefit">03 YueFit</a>
+        <a href="#pokedata">04 PokéData</a>
+      </nav>
     </div>
 
     <!-- ============ BLITZPICKS ============ -->
@@ -78,8 +120,10 @@
         </ul>
       </div>
       <div class="info">
-        <p class="tag mono"><span class="pt">Projeto 01 · Pick'em da NFL</span><span class="en">Project 01 · NFL pick'em</span></p>
-        <p class="status mono"><span class="pt">Em uso · 5 usuários ativos</span><span class="en">In use · 5 active users</span></p>
+        <div class="meta-row mono">
+          <span class="tag"><span class="pt">01 · Pick'em da NFL</span><span class="en">01 · NFL pick'em</span></span>
+          <span class="status"><span class="pt">Em uso · 5 usuários ativos</span><span class="en">In use · 5 active users</span></span>
+        </div>
         <h3>BlitzPicks</h3>
         <p class="pitch"><span class="pt">Bolão da NFL com placar em tempo real, ligas entre amigos, ranking e chaveamento dos playoffs. Pronto para as próximas temporadas, com interface em inglês.</span><span class="en">NFL pick'em with live scores, leagues between friends, rankings and a playoff bracket. Ready for upcoming seasons.</span></p>
         <ul class="feats">
@@ -118,8 +162,10 @@
         </ul>
       </div>
       <div class="info">
-        <p class="tag mono"><span class="pt">Projeto 02 · Bolão multicampeonato</span><span class="en">Project 02 · Multi-competition pick'em</span></p>
-        <p class="status mono"><span class="pt">No ar · 11 participantes na última competição</span><span class="en">Live · 11 participants in the last competition</span></p>
+        <div class="meta-row mono">
+          <span class="tag"><span class="pt">02 · Bolão multicampeonato</span><span class="en">02 · Multi-competition pick'em</span></span>
+          <span class="status"><span class="pt">No ar · 11 participantes na última competição</span><span class="en">Live · 11 participants in the last competition</span></span>
+        </div>
         <h3>ArenaPicks</h3>
         <p class="pitch"><span class="pt">Plataforma de bolão pensada para a Copa do Mundo, mas construída para rodar qualquer campeonato. Pronta para a próxima competição.</span><span class="en">A pick'em platform designed for the World Cup but built to run any competition. Ready for the next one.</span></p>
         <ul class="feats">
@@ -157,21 +203,23 @@
         </ul>
       </div>
       <div class="info">
-        <p class="tag mono"><span class="pt">Projeto 03 · Registro de treinos</span><span class="en">Project 03 · Workout log</span></p>
-        <p class="status mono"><span class="pt">Em produção · em evolução</span><span class="en">In production · evolving</span></p>
+        <div class="meta-row mono">
+          <span class="tag"><span class="pt">03 · Registro de treinos (PWA)</span><span class="en">03 · Workout log (PWA)</span></span>
+          <span class="status"><span class="pt">Em produção · em evolução</span><span class="en">In production · evolving</span></span>
+        </div>
         <h3>YueFit</h3>
         <p class="pitch"><span class="pt">Guarda as informações de treino para acompanhar a progressão de carga e mostrar quanto a pessoa está evoluindo. Yue significa lua em chinês.</span><span class="en">Stores workout data to track load progression and show how much someone is improving. Yue means moon in Chinese.</span></p>
         <ul class="feats">
           <li><span class="pt"><strong>Fichas por período e importação com IA:</strong> treinos A, B e outros com técnicas como pirâmide e drop set, além de leitura automática de arquivos de ficha.</span><span class="en"><strong>Period plans &amp; AI import:</strong> A, B and custom workouts with pyramid and drop sets, plus automated routine file parsing.</span></li>
-          <li><span class="pt"><strong>Registro de cada treino</strong> com carga, repetições por série, cardio, treinos livres e histórico para acompanhar a progressão.</span><span class="en"><strong>Full workout logging</strong> with load, reps per set, cardio, free-form workouts and history to track progression.</span></li>
+          <li><span class="pt"><strong>Registro de cada treino</strong> com carga, repetições por série, cardio com distância, timer digital, treinos livres e histórico de progressão.</span><span class="en"><strong>Full workout logging</strong> with load, reps per set, cardio distance, digital timer, free-form workouts and progression history.</span></li>
           <li><span class="pt"><strong>Modo dupla e compartilhamento:</strong> fichas sincronizadas com parceiro de treino, links de convite e cards visuais compartilháveis.</span><span class="en"><strong>Partner mode &amp; sharing:</strong> synced plans with a training partner, invite links and shareable visual workout cards.</span></li>
           <li><span class="pt"><strong>Perfil e temas:</strong> acompanhamento de peso e medidas em gráfico e seleção de temas visuais.</span><span class="en"><strong>Profile &amp; themes:</strong> body weight and measurement charts plus selectable visual themes.</span></li>
         </ul>
         <div class="deep">
           <p class="mono label"><span class="pt">Destaque técnico</span><span class="en">Technical highlight</span></p>
-          <p><span class="pt">Parser inteligente com IA (Groq) para estruturar fichas de treino importadas de arquivos, aliado à geração de cards visuais exportáveis para compartilhar sessões e rotinas.</span><span class="en">AI-powered parser (Groq) to structure workout routines imported from files, paired with exportable visual cards for sharing sessions and routines.</span></p>
+          <p><span class="pt">Parser inteligente com IA (Groq) para estruturar fichas de treino importadas de arquivos, aliado a PWA instalável, Screen Wake Lock no cronômetro e geração de cards visuais exportáveis.</span><span class="en">AI-powered parser (Groq) to structure workout routines imported from files, paired with an installable PWA, Screen Wake Lock on the timer and exportable visual cards.</span></p>
         </div>
-        <ul class="stack mono"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Supabase</li><li>Tailwind</li><li>Groq AI</li><li>Vercel</li></ul>
+        <ul class="stack mono"><li>Next.js</li><li>React</li><li>TypeScript</li><li>Supabase</li><li>Tailwind</li><li>Groq AI</li><li>PWA</li></ul>
         <div class="links">
           <a class="btn" href="https://yuefit.vercel.app" target="_blank" rel="noopener"><span class="pt">Ver online</span><span class="en">View live</span></a>
           <a class="btn ghost" href="https://github.com/luansaurus/yuefit" target="_blank" rel="noopener"><span class="pt">Ver código</span><span class="en">View code</span></a>
@@ -196,8 +244,10 @@
         </ul>
       </div>
       <div class="info">
-        <p class="tag mono"><span class="pt">Projeto 04 · Ferramenta para jogadores</span><span class="en">Project 04 · Tool for players</span></p>
-        <p class="status mono"><span class="pt">No ar · uso pessoal</span><span class="en">Live · personal use</span></p>
+        <div class="meta-row mono">
+          <span class="tag"><span class="pt">04 · Ferramenta para jogadores</span><span class="en">04 · Tool for players</span></span>
+          <span class="status"><span class="pt">No ar · uso pessoal</span><span class="en">Live · personal use</span></span>
+        </div>
         <h3>PokéData</h3>
         <p class="pitch"><span class="pt">Central de dados para jogadores de Pokémon: monte times, acompanhe sua jornada em cada jogo e organize seus boxes.</span><span class="en">A data hub for Pokémon players: build teams, track your journey in each game and organize your boxes.</span></p>
         <ul class="feats">
@@ -219,103 +269,150 @@
       </div>
     </article>
 
-    <p class="note"><span class="pt">Todos os aplicativos estão no ar e com código-fonte público no GitHub para consulta.</span><span class="en">All applications are live with public source code on GitHub for inspection.</span></p>
+    <p class="note mono"><span class="pt">// Todos os aplicativos estão no ar e com código-fonte público no GitHub para consulta.</span><span class="en">// All applications are live with public source code on GitHub for inspection.</span></p>
   </section>
 
+  <!-- ============ SERVIÇOS ============ -->
   <section id="servicos" class="section">
     <div class="section-head">
       <p class="eyebrow mono">02 · <span class="pt">Serviços</span><span class="en">Services</span></p>
       <h2><span class="pt">No que posso ajudar</span><span class="en">How I can help</span></h2>
     </div>
-    <div class="cols">
-      <div class="col"><h4><span class="pt">Aplicações web sob medida</span><span class="en">Custom web applications</span></h4><p><span class="pt">Do banco de dados à publicação, com Next.js, React, TypeScript, Supabase e Vercel.</span><span class="en">From database to deployment, with Next.js, React, TypeScript, Supabase and Vercel.</span></p></div>
-      <div class="col"><h4><span class="pt">Interface e UX para web</span><span class="en">Interface and UX for the web</span></h4><p><span class="pt">Fluxos claros, interfaces responsivas e temas que se adaptam ao usuário, aplicados nos meus projetos. Cursando Design Digital e User Experience.</span><span class="en">Clear flows, responsive interfaces and themes that adapt to the user, applied in my projects. Studying Digital Design and User Experience.</span></p></div>
-      <div class="col"><h4><span class="pt">Banco de dados</span><span class="en">Database work</span></h4><p><span class="pt">Análise e otimização de queries, procedures e relatórios em SQL Server e PostgreSQL.</span><span class="en">Query analysis and tuning, stored procedures and reporting on SQL Server and PostgreSQL.</span></p></div>
-      <div class="col"><h4><span class="pt">Relatórios e dashboards</span><span class="en">Reports and dashboards</span></h4><p><span class="pt">SQL, Power BI e Excel avançado para transformar dados em informação útil.</span><span class="en">SQL, Power BI and advanced Excel to turn raw data into something useful.</span></p></div>
-      <div class="col"><h4><span class="pt">APIs e automações</span><span class="en">APIs and automation</span></h4><p><span class="pt">Integração com APIs externas, scripts em Python, e-mails automáticos, CI/CD e fluxos de entrega automatizados.</span><span class="en">Third-party API integration, Python scripts, automatic emails, CI/CD and automated delivery workflows.</span></p></div>
-    </div>
+    <ol class="editorial-list">
+      <li>
+        <span class="idx mono">01</span>
+        <h4><span class="pt">Aplicações web sob medida</span><span class="en">Custom web applications</span></h4>
+        <p><span class="pt">Do banco de dados à publicação, com Next.js, React, TypeScript, Supabase e Vercel.</span><span class="en">From database to deployment, with Next.js, React, TypeScript, Supabase and Vercel.</span></p>
+      </li>
+      <li>
+        <span class="idx mono">02</span>
+        <h4><span class="pt">Interface e UX para web</span><span class="en">Interface and UX for the web</span></h4>
+        <p><span class="pt">Fluxos claros, interfaces responsivas e temas que se adaptam ao usuário, aplicados nos meus projetos. Cursando Design Digital e User Experience.</span><span class="en">Clear flows, responsive interfaces and themes that adapt to the user, applied in my projects. Studying Digital Design and User Experience.</span></p>
+      </li>
+      <li>
+        <span class="idx mono">03</span>
+        <h4><span class="pt">Banco de dados</span><span class="en">Database work</span></h4>
+        <p><span class="pt">Análise e otimização de queries, procedures e relatórios em SQL Server e PostgreSQL.</span><span class="en">Query analysis and tuning, stored procedures and reporting on SQL Server and PostgreSQL.</span></p>
+      </li>
+      <li>
+        <span class="idx mono">04</span>
+        <h4><span class="pt">Relatórios e dashboards</span><span class="en">Reports and dashboards</span></h4>
+        <p><span class="pt">SQL, Power BI e Excel avançado para transformar dados em informação útil.</span><span class="en">SQL, Power BI and advanced Excel to turn raw data into something useful.</span></p>
+      </li>
+      <li>
+        <span class="idx mono">05</span>
+        <h4><span class="pt">APIs e automações</span><span class="en">APIs and automation</span></h4>
+        <p><span class="pt">Integração com APIs externas, scripts em Python, e-mails automáticos, CI/CD e fluxos de entrega automatizados.</span><span class="en">Third-party API integration, Python scripts, automatic emails, CI/CD and automated delivery workflows.</span></p>
+      </li>
+    </ol>
   </section>
 
+  <!-- ============ STACK ============ -->
   <section id="stack" class="section">
     <div class="section-head">
       <p class="eyebrow mono">03 · Stack</p>
       <h2><span class="pt">O que eu uso</span><span class="en">What I use</span></h2>
     </div>
-    <div class="cols">
-      <div class="col"><h4>Front-end</h4><p><span class="pt">Next.js (App Router), React 19, TypeScript, Tailwind CSS, interfaces responsivas com temas dinâmicos.</span><span class="en">Next.js (App Router), React 19, TypeScript, Tailwind CSS, responsive interfaces with dynamic themes.</span></p></div>
-      <div class="col"><h4><span class="pt">Back-end e dados</span><span class="en">Back end and data</span></h4><p><span class="pt">Supabase (Postgres, autenticação, relacionamentos), rotas de API no Next, rotinas de recálculo e sincronização agendadas, publicação na Vercel, CI/CD e automação de releases com GitHub.</span><span class="en">Supabase (Postgres, authentication, relations), Next.js API routes, scheduled recalculation and sync jobs, deployed on Vercel, CI/CD and release automation with GitHub.</span></p></div>
-      <div class="col"><h4><span class="pt">Banco de dados e integração</span><span class="en">Databases and integration</span></h4><p><span class="pt">SQL Server (queries, procedures, relatórios, otimização), PostgreSQL, Kafka e ksqlDB, Power BI, Excel avançado, Python para automação. APIs: ESPN, API-Football, PokéAPI e scraping da Bulbapedia.</span><span class="en">SQL Server (queries, procedures, reporting, tuning), PostgreSQL, Kafka and ksqlDB, Power BI, advanced Excel, Python for automation. APIs: ESPN, API-Football, PokéAPI and Bulbapedia scraping.</span></p></div>
-      <div class="col"><h4><span class="pt">Produto e processos</span><span class="en">Product and process</span></h4><p><span class="pt">Regras de negócio configuráveis, permissões, painéis de administração, ranking e fluxos de ligas entre usuários. Modelagem de processos em BPMN, Scrum e treinamento de usuários.</span><span class="en">Configurable business rules, permissions, admin panels, rankings and user league flows. Process modeling in BPMN, Scrum and user training.</span></p></div>
-      <div class="col"><h4><span class="pt">Também já trabalhei com</span><span class="en">Also worked with</span></h4><p><span class="pt">Java, Angular, MySQL e testes automatizados, além de IA no dia a dia (Claude e Gemini) para apoiar desenvolvimento e projetos.</span><span class="en">Java, Angular, MySQL and automated testing, plus AI tools day to day (Claude and Gemini) to support development and projects.</span></p></div>
-    </div>
+    <dl class="spec-sheet">
+      <div class="spec-row">
+        <dt class="mono">Front-end</dt>
+        <dd><span class="pt">Next.js (App Router), React 19, TypeScript, Tailwind CSS, interfaces responsivas com temas dinâmicos e PWA.</span><span class="en">Next.js (App Router), React 19, TypeScript, Tailwind CSS, responsive interfaces with dynamic themes and PWA.</span></dd>
+      </div>
+      <div class="spec-row">
+        <dt class="mono"><span class="pt">Back-end e dados</span><span class="en">Back end &amp; data</span></dt>
+        <dd><span class="pt">Supabase (Postgres, autenticação, relacionamentos), rotas de API no Next, rotinas de recálculo e sincronização agendadas, publicação na Vercel, CI/CD e automação de releases com GitHub.</span><span class="en">Supabase (Postgres, authentication, relations), Next.js API routes, scheduled recalculation and sync jobs, deployed on Vercel, CI/CD and release automation with GitHub.</span></dd>
+      </div>
+      <div class="spec-row">
+        <dt class="mono"><span class="pt">Banco de dados</span><span class="en">Databases</span></dt>
+        <dd><span class="pt">SQL Server (queries, procedures, relatórios, otimização), PostgreSQL, Kafka e ksqlDB, Power BI, Excel avançado, Python para automação. APIs: ESPN, API-Football, PokéAPI e scraping da Bulbapedia.</span><span class="en">SQL Server (queries, procedures, reporting, tuning), PostgreSQL, Kafka and ksqlDB, Power BI, advanced Excel, Python for automation. APIs: ESPN, API-Football, PokéAPI and Bulbapedia scraping.</span></dd>
+      </div>
+      <div class="spec-row">
+        <dt class="mono"><span class="pt">Produto e processos</span><span class="en">Product &amp; process</span></dt>
+        <dd><span class="pt">Regras de negócio configuráveis, permissões, painéis de administração, ranking e fluxos de ligas entre usuários. Modelagem de processos em BPMN, Scrum e treinamento de usuários.</span><span class="en">Configurable business rules, permissions, admin panels, rankings and user league flows. Process modeling in BPMN, Scrum and user training.</span></dd>
+      </div>
+      <div class="spec-row">
+        <dt class="mono"><span class="pt">Experiência prévia</span><span class="en">Also worked with</span></dt>
+        <dd><span class="pt">Java, Angular, MySQL e testes automatizados, além de IA no dia a dia (Claude e Gemini) para apoiar desenvolvimento e projetos.</span><span class="en">Java, Angular, MySQL and automated testing, plus AI tools day to day (Claude and Gemini) to support development and projects.</span></dd>
+      </div>
+    </dl>
   </section>
 
+  <!-- ============ SOBRE ============ -->
   <section id="sobre" class="section about">
-    <div class="section-head">
-      <p class="eyebrow mono">04 · <span class="pt">Sobre</span><span class="en">About</span></p>
-      <h2><span class="pt">Quem está por trás</span><span class="en">Who is behind it</span></h2>
+    <div class="about-grid">
+      <div class="about-bio">
+        <div class="section-head">
+          <p class="eyebrow mono">04 · <span class="pt">Sobre</span><span class="en">About</span></p>
+          <h2><span class="pt">Quem está por trás</span><span class="en">Who is behind it</span></h2>
+        </div>
+        <p><span class="pt">Trabalho com TI desde 2014: suporte, sistemas corporativos e, hoje, banco de dados. Fora do expediente, gosto de transformar hobbies em produtos de verdade. Meus projetos nasceram de problemas que eu mesmo tinha: acompanhar meus jogos, organizar bolões com amigos, registrar meus treinos e ter regras claras de pontuação. Cuido de tudo, do modelo de dados à interface, e busco código organizado e telas agradáveis de usar. Falo inglês fluentemente.</span><span class="en">I have worked in IT since 2014: support, enterprise systems and, today, databases. Outside work, I like turning hobbies into real products. My projects came from problems I had myself: following my games, organizing pick'em pools with friends, logging my workouts and having clear scoring rules. I handle everything from the data model to the interface, and aim for organized code and screens that are pleasant to use. I speak English fluently.</span></p>
+        <p class="personal"><span class="pt">Fora do código, gosto de jogos, esportes e animais, e isso aparece nos meus projetos. Sou uma pessoa amigável, comunicativa e expansiva, e aprendo rápido: foi assim que levei quatro aplicações do zero até o ar.</span><span class="en">Outside of code, I enjoy games, sports and animals, and it shows in my projects. I am friendly, communicative and outgoing, and a fast learner: that is how I took four applications from zero to live.</span></p>
+      </div>
+
+      <ul class="career">
+        <li>
+          <span class="when mono">2021 – <span class="pt">atual</span><span class="en">present</span></span>
+          <div>
+            <strong><span class="pt">Analista de Sistemas Pleno</span><span class="en">Systems Analyst</span></strong>
+            <span class="sub"><span class="pt">Empresa do setor educacional. Otimização de queries em SQL Server (ganhos de 15% a 50% na maioria dos casos), análise de negócios e relatórios para a pesquisa CPA de satisfação dos estudantes (com apoio à área de BI nos dashboards), migração de dados com Kafka e ksqlDB e integração de sistemas contábeis com Totvs.</span><span class="en">Education-sector company. SQL Server query tuning (15% to 50% gains in most cases), business analysis and reports for the CPA student satisfaction survey (supporting the BI team on dashboards), data migration with Kafka and ksqlDB, and accounting systems integration with Totvs.</span></span>
+            <span class="sub"><span class="pt">Automação de entrega de scripts de banco via GitHub, com CI/CD e engenharia de releases no dia a dia, e Python para automação e integração. Administração de plataformas e sistemas de negócio para 100 usuários, treinamento de usuários, Scrum desde 2021 (Scrum Master substituto por cerca de 3 anos) e uso diário de Claude e Gemini.</span><span class="en">GitHub-based database script delivery automation, with CI/CD and release engineering day to day, and Python for automation and integration. Administration of software platforms and business systems for 100 users, user training, Scrum since 2021 (backup Scrum Master for roughly 3 years) and daily use of Claude and Gemini.</span></span>
+          </div>
+        </li>
+        <li>
+          <span class="when mono">2016 – 2021</span>
+          <div>
+            <strong>Unimed Campo Mourão</strong>
+            <span class="sub"><span class="pt">Analista de Sistemas. Suporte nível 1 e 2 e apoio a executivos, relatórios em SQL Server, processos BPM em BPMN (Bizagi), intranet colaborativa, aplicativo de metas de qualidade (Qualiex), integração de sistemas contábeis, comunicação com áreas de negócio e planejamento de implantações.</span><span class="en">Systems Analyst. Level 1 and 2 support and support to executives, SQL Server reports, BPM processes in BPMN (Bizagi), collaborative intranet, quality goals app (Qualiex), accounting systems integration, communication with business areas and rollout planning.</span></span>
+          </div>
+        </li>
+        <li>
+          <span class="when mono">2014 – 2015</span>
+          <div>
+            <strong><span class="pt">Giga+ (antiga Ligue Telecom)</span><span class="en">Giga+ (formerly Ligue Telecom)</span></strong>
+            <span class="sub"><span class="pt">Estágio em suporte técnico a clientes de fibra óptica.</span><span class="en">Internship in technical support for fiber-optic customers.</span></span>
+          </div>
+        </li>
+        <li>
+          <span class="when mono"><span class="pt">Formação</span><span class="en">Education</span></span>
+          <div>
+            <strong><span class="pt">Análise e Desenvolvimento de Sistemas, Unicesumar (2020)</span><span class="en">Systems Analysis and Development, Unicesumar (2020)</span></strong>
+            <span class="sub"><span class="pt">Pós-graduação em Banco de Dados, Unicesumar (2020 a 2021).</span><span class="en">Postgraduate specialization in Databases, Unicesumar (2020 to 2021).</span></span>
+            <span class="sub"><span class="pt">Cursando graduação em Design Digital e User Experience, Uniasselvi. Conclusão prevista no 1º semestre de 2027.</span><span class="en">Currently pursuing an undergraduate degree in Digital Design and User Experience at Uniasselvi, expected to finish in the first half of 2027.</span></span>
+          </div>
+        </li>
+      </ul>
     </div>
-    <p><span class="pt">Trabalho com TI desde 2014: suporte, sistemas corporativos e, hoje, banco de dados. Fora do expediente, gosto de transformar hobbies em produtos de verdade. Meus projetos nasceram de problemas que eu mesmo tinha: acompanhar meus jogos, organizar bolões com amigos, registrar meus treinos e ter regras claras de pontuação. Cuido de tudo, do modelo de dados à interface, e busco código organizado e telas agradáveis de usar. Falo inglês fluentemente.</span><span class="en">I have worked in IT since 2014: support, enterprise systems and, today, databases. Outside work, I like turning hobbies into real products. My projects came from problems I had myself: following my games, organizing pick'em pools with friends, logging my workouts and having clear scoring rules. I handle everything from the data model to the interface, and aim for organized code and screens that are pleasant to use. I speak English fluently.</span></p>
-
-    <p class="personal"><span class="pt">Fora do código, gosto de jogos, esportes e animais, e isso aparece nos meus projetos. Sou uma pessoa amigável, comunicativa e expansiva, e aprendo rápido: foi assim que levei quatro aplicações do zero até o ar.</span><span class="en">Outside of code, I enjoy games, sports and animals, and it shows in my projects. I am friendly, communicative and outgoing, and a fast learner: that is how I took four applications from zero to live.</span></p>
-
-    <ul class="career">
-      <li>
-        <span class="when">2021 – <span class="pt">atual</span><span class="en">present</span></span>
-        <div>
-          <strong><span class="pt">Analista de Sistemas Pleno</span><span class="en">Systems Analyst</span></strong>
-          <span class="sub"><span class="pt">Empresa do setor educacional. Otimização de queries em SQL Server (ganhos de 15% a 50% na maioria dos casos), análise de negócios e relatórios para a pesquisa CPA de satisfação dos estudantes (com apoio à área de BI nos dashboards), migração de dados com Kafka e ksqlDB e integração de sistemas contábeis com Totvs.</span><span class="en">Education-sector company. SQL Server query tuning (15% to 50% gains in most cases), business analysis and reports for the CPA student satisfaction survey (supporting the BI team on dashboards), data migration with Kafka and ksqlDB, and accounting systems integration with Totvs.</span></span>
-          <span class="sub"><span class="pt">Automação de entrega de scripts de banco via GitHub, com CI/CD e engenharia de releases no dia a dia, e Python para automação e integração. Administração de plataformas e sistemas de negócio para 100 usuários, treinamento de usuários, Scrum desde 2021 (Scrum Master substituto por cerca de 3 anos) e uso diário de Claude e Gemini.</span><span class="en">GitHub-based database script delivery automation, with CI/CD and release engineering day to day, and Python for automation and integration. Administration of software platforms and business systems for 100 users, user training, Scrum since 2021 (backup Scrum Master for roughly 3 years) and daily use of Claude and Gemini.</span></span>
-        </div>
-      </li>
-      <li>
-        <span class="when">2016 – 2021</span>
-        <div>
-          <strong>Unimed Campo Mourão</strong>
-          <span class="sub"><span class="pt">Analista de Sistemas. Suporte nível 1 e 2 e apoio a executivos, relatórios em SQL Server, processos BPM em BPMN (Bizagi), intranet colaborativa, aplicativo de metas de qualidade (Qualiex), integração de sistemas contábeis, comunicação com áreas de negócio e planejamento de implantações.</span><span class="en">Systems Analyst. Level 1 and 2 support and support to executives, SQL Server reports, BPM processes in BPMN (Bizagi), collaborative intranet, quality goals app (Qualiex), accounting systems integration, communication with business areas and rollout planning.</span></span>
-        </div>
-      </li>
-      <li>
-        <span class="when">2014 – 2015</span>
-        <div>
-          <strong><span class="pt">Giga+ (antiga Ligue Telecom)</span><span class="en">Giga+ (formerly Ligue Telecom)</span></strong>
-          <span class="sub"><span class="pt">Estágio em suporte técnico a clientes de fibra óptica.</span><span class="en">Internship in technical support for fiber-optic customers.</span></span>
-        </div>
-      </li>
-      <li>
-        <span class="when"><span class="pt">Formação</span><span class="en">Education</span></span>
-        <div>
-          <strong><span class="pt">Análise e Desenvolvimento de Sistemas, Unicesumar (2020)</span><span class="en">Systems Analysis and Development, Unicesumar (2020)</span></strong>
-          <span class="sub"><span class="pt">Pós-graduação em Banco de Dados, Unicesumar (2020 a 2021).</span><span class="en">Postgraduate specialization in Databases, Unicesumar (2020 to 2021).</span></span>
-          <span class="sub"><span class="pt">Cursando graduação em Design Digital e User Experience, Uniasselvi. Conclusão prevista no 1º semestre de 2027.</span><span class="en">Currently pursuing an undergraduate degree in Digital Design and User Experience at Uniasselvi, expected to finish in the first half of 2027.</span></span>
-        </div>
-      </li>
-    </ul>
   </section>
 
+  <!-- ============ CONTATO ============ -->
   <section id="contato" class="section contact">
-    <p class="eyebrow mono">05 · <span class="pt">Contato</span><span class="en">Contact</span></p>
-    <h2><span class="pt">Vamos conversar?</span><span class="en">Let's talk?</span></h2>
-    <p class="lead"><span class="pt">Aberto a oportunidades, freelas e conversas sobre projetos.</span><span class="en">Open to opportunities, freelance work and project conversations.</span></p>
-    <div class="hero-actions">
-      <a class="btn" href="mailto:luaan12@gmail.com"><span class="pt">Enviar e-mail</span><span class="en">Send email</span></a>
-      <a class="btn ghost" href="https://github.com/luansaurus" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn ghost" href="https://www.linkedin.com/in/luan-fonseca-barros-980504122" target="_blank" rel="noopener">LinkedIn</a>
-    </div>
-    <div class="email-copy">
-      <button type="button" class="copy-btn mono" data-copy="luaan12@gmail.com" aria-label="Copiar e-mail">
-        <span>luaan12@gmail.com</span>
-        <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
-        <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
-        <span class="copy-fb"><span class="pt">Copiado!</span><span class="en">Copied!</span></span>
-      </button>
+    <div class="contact-card">
+      <div class="contact-copy">
+        <p class="eyebrow mono">05 · <span class="pt">Contato</span><span class="en">Contact</span></p>
+        <h2><span class="pt">Vamos conversar?</span><span class="en">Let's talk?</span></h2>
+        <p class="lead"><span class="pt">Aberto a oportunidades, freelas e conversas sobre projetos.</span><span class="en">Open to opportunities, freelance work and project conversations.</span></p>
+      </div>
+
+      <div class="contact-actions">
+        <div class="hero-actions">
+          <a class="btn" href="mailto:luaan12@gmail.com"><span class="pt">Enviar e-mail</span><span class="en">Send email</span></a>
+          <a class="btn ghost" href="https://github.com/luansaurus" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn ghost" href="https://www.linkedin.com/in/luan-fonseca-barros-980504122" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+        <button type="button" class="copy-btn mono" data-copy="luaan12@gmail.com" aria-label="Copiar e-mail">
+          <span>luaan12@gmail.com</span>
+          <svg class="ic-copy" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+          <svg class="ic-check" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+          <span class="copy-fb"><span class="pt">Copiado!</span><span class="en">Copied!</span></span>
+        </button>
+      </div>
     </div>
   </section>
 </main>
 
-<footer>
-  <span>© <span id="year"></span> Luan Fonseca Barros</span>
-  <a href="#top"><span class="pt">Voltar ao topo ↑</span><span class="en">Back to top ↑</span></a>
+<footer class="wrap footer">
+  <span class="mono">© <span id="year"></span> Luan Fonseca Barros</span>
+  <a href="#top" class="mono"><span class="pt">Voltar ao topo ↑</span><span class="en">Back to top ↑</span></a>
 </footer>
 
 <dialog class="lightbox" id="lightbox" aria-label="Imagem ampliada">
@@ -338,7 +435,7 @@
 </dialog>
 
 <dialog class="profile" id="profile" aria-labelledby="profile-name">
-  <img class="pf-photo" src="img/luan.webp" alt="Luan Fonseca Barros" width="132" height="132" decoding="async">
+  <img class="pf-photo" src="img/luan.webp" alt="Luan Fonseca Barros" width="120" height="120" decoding="async">
   <h3 id="profile-name">Luan Fonseca Barros</h3>
   <p class="pf-role mono"><span class="pt">Analista de Sistemas · Banco de dados · Full Stack</span><span class="en">Systems Analyst · Databases · Full Stack</span></p>
   <p class="pf-bio"><span class="pt">Amigável, comunicativo, expansivo e aprendo rápido. Gosto de jogos, esportes e animais.</span><span class="en">Friendly, communicative, outgoing and a fast learner. I enjoy games, sports and animals.</span></p>
